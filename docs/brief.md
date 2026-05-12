@@ -1,6 +1,6 @@
-# Claude Dispatch
+# claude-dispatch
 
-Internal web dashboard to manage Claude Code sessions
+Internal web dashboard to manage Claude Code sessions for an engineering team.
 
 ## Why
 
@@ -12,7 +12,7 @@ The Claude Code CLI is powerful but has UX friction:
 - Worktree management is manual and accumulates orphans
 - No native JIRA / PR flow integration
 
-Claude Dispatch brings the same Claude Code experience to a web UI, with parallel-session orchestration on top.
+`claude-dispatch` brings the same Claude Code experience to a web UI, with parallel-session orchestration on top.
 
 ## Non-goals
 
@@ -81,7 +81,7 @@ Sessions are persisted by the CLI itself in `~/.claude/projects/<encoded-cwd>/<s
 
 ## Open technical questions to resolve next session
 
-1. **Stack choice** - Vue 3 + Express seems natural (matches existing monorepo). Alternatives: SvelteKit, Next.js, Tauri (desktop app)?
+1. **Stack choice** - Vue 3 + Express is one natural option. Alternatives: SvelteKit, Next.js, Tauri (desktop app)?
 2. **Local app vs server** - is this a per-dev local app (run `claude-dispatch` on your laptop) or a shared server? Local is simpler (no auth/multitenancy, OAuth lives where the user is). Server complicates auth but enables central management.
 3. **Streaming protocol** - SSE vs WebSocket for transcript streaming
 4. **Process model** - one `claude` process per active session (PTY-managed), or `claude --print` invocations per message
